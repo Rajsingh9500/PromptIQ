@@ -1,0 +1,213 @@
+{% extends "admin/change_list.html" %}
+{% load i18n %}
+
+{% block object-tools %}
+<style>
+    .piq-dashboard {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        margin-bottom: 24px;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* ──────────────── */
+    /* Stat Cards */
+    /* ──────────────── */
+    .piq-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .piq-card {
+        position: relative;
+        overflow: hidden;
+        color: #fff;
+        padding: 20px;
+        border-radius: 16px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        transition: all 0.2s ease;
+        min-height: 120px;
+    }
+
+    .piq-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    .piq-card-num {
+        font-size: 32px;
+        font-weight: 800;
+        line-height: 1.1;
+        word-break: break-word;
+    }
+
+    .piq-card-label {
+        font-size: 13px;
+        margin-top: 6px;
+        font-weight: 500;
+    }
+
+    .piq-card-icon {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        font-size: 24px;
+        opacity: 0.6;
+    }
+
+    /* ──────────────── */
+    /* Growth Bar */
+    /* ──────────────── */
+    .piq-growth {
+        background: linear-gradient(135deg, #f0f4ff 0%, #e8eeff 100%);
+        border: 1px solid #c7d2fe;
+        padding: 16px;
+        border-radius: 14px;
+        margin-bottom: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .piq-growth-title {
+        font-weight: 700;
+        font-size: 14px;
+        flex: 1 1 100%;
+    }
+
+    .piq-growth-pill {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        white-space: nowrap;
+    }
+
+    /* ──────────────── */
+    /* Guide */
+    /* ──────────────── */
+    .piq-guide {
+        background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+        border: 1px solid #fbbf24;
+        padding: 14px 16px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+        font-size: 13px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: flex-start;
+    }
+
+    .piq-guide-icon {
+        font-size: 20px;
+        flex-shrink: 0;
+    }
+
+    .piq-guide-text {
+        flex: 1;
+        min-width: 200px;
+    }
+
+    /* ──────────────── */
+    /* Tablet */
+    /* ──────────────── */
+    @media (max-width: 992px) {
+        .piq-card-num {
+            font-size: 26px;
+        }
+
+        .piq-card {
+            padding: 18px;
+        }
+    }
+
+    /* ──────────────── */
+    /* Mobile */
+    /* ──────────────── */
+    @media (max-width: 576px) {
+
+        .piq-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .piq-card {
+            padding: 16px;
+        }
+
+        .piq-card-num {
+            font-size: 24px;
+        }
+
+        .piq-growth {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .piq-growth-pill {
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .piq-guide {
+            flex-direction: column;
+        }
+
+        .piq-guide-text {
+            font-size: 12px;
+        }
+    }
+</style>
+
+<div class="piq-dashboard">
+    <!-- ── Stat Cards ── -->
+    <div class="piq-stats">
+        <div class="piq-card piq-card-purple">
+            <span class="piq-card-icon">👥</span>
+            <div class="piq-card-num">{{ total_users_count|default:"0" }}</div>
+            <div class="piq-card-label">Total Users</div>
+        </div>
+        <div class="piq-card piq-card-green">
+            <span class="piq-card-icon">✅</span>
+            <div class="piq-card-num">{{ active_users_count|default:"0" }}</div>
+            <div class="piq-card-label">Active Users</div>
+        </div>
+        <div class="piq-card piq-card-red">
+            <span class="piq-card-icon">🛡️</span>
+            <div class="piq-card-num">{{ admin_count|default:"0" }}</div>
+            <div class="piq-card-label">Super Admins</div>
+        </div>
+        <div class="piq-card piq-card-pink">
+            <span class="piq-card-icon">⚙️</span>
+            <div class="piq-card-num">{{ staff_count|default:"0" }}</div>
+            <div class="piq-card-label">Staff Members</div>
+        </div>
+    </div>
+
+    <!-- ── Growth Bar ── -->
+    <div class="piq-growth">
+        <span class="piq-growth-title">📈 User Growth</span>
+        <span class="piq-growth-pill piq-pill-today">🕐 Today: <strong>+{{ new_today|default:"0" }}</strong></span>
+        <span class="piq-growth-pill piq-pill-week">📅 7 days: <strong>+{{ new_7d|default:"0" }}</strong></span>
+        <span class="piq-growth-pill piq-pill-month">📆 30 days: <strong>+{{ new_30d|default:"0" }}</strong></span>
+    </div>
+
+    <!-- ── Quick Guide ── -->
+    <div class="piq-guide">
+        <span class="piq-guide-icon">💡</span>
+        <div class="piq-guide-text">
+            <strong>Quick Actions:</strong> Select users with checkboxes → Pick an action from the dropdown → Click "Go"
+            <br><span>Available: Promote / Demote Admin • Add / Remove Staff • Activate / Deactivate Users</span>
+        </div>
+    </div>
+</div>
+
+{{ block.super }}
+{% endblock %}

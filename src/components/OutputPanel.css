@@ -1,0 +1,306 @@
+/* ── Output Panel ───────────────────────────────────────────── */
+.output-panel {
+    padding: var(--space-xl);
+}
+
+/* Tabs */
+.tabs-bar {
+    display: flex;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius-md);
+    padding: 4px;
+    margin-bottom: var(--space-lg);
+    overflow-x: auto;
+}
+
+.tab-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: var(--space-sm) var(--space-md);
+    border: none;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+    outline: none;
+}
+
+.tab-btn:hover {
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.tab-active {
+    color: var(--text-accent) !important;
+    background: rgba(124, 58, 237, 0.12) !important;
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.1);
+}
+
+.tab-icon {
+    font-size: 1rem;
+}
+
+.tab-label {}
+
+/* Prompt output */
+.prompt-output {
+    position: relative;
+}
+
+.prompt-text {
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: var(--space-lg);
+    font-family: var(--font-sans);
+    /* Use sans for markdown reading */
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+    max-height: 500px;
+    overflow-y: auto;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Markdown specific styles */
+.prompt-markdown h1,
+.prompt-markdown h2,
+.prompt-markdown h3 {
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.prompt-markdown h1 {
+    font-size: 1.4rem;
+    border-bottom: 1px solid var(--border-subtle);
+    padding-bottom: 0.3em;
+}
+
+.prompt-markdown h2 {
+    font-size: 1.2rem;
+}
+
+.prompt-markdown h3 {
+    font-size: 1.05rem;
+}
+
+.prompt-markdown p {
+    margin-bottom: 1em;
+}
+
+.prompt-markdown ul,
+.prompt-markdown ol {
+    margin-bottom: 1em;
+    padding-left: 1.5em;
+}
+
+.prompt-markdown li {
+    margin-bottom: 0.4em;
+}
+
+.prompt-markdown code {
+    font-family: var(--font-mono);
+    background: rgba(124, 58, 237, 0.1);
+    color: var(--text-accent);
+    padding: 0.15em 0.3em;
+    border-radius: 3px;
+    font-size: 0.85em;
+}
+
+.prompt-markdown pre {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1em;
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    margin-bottom: 1em;
+    border: 1px solid var(--border-subtle);
+}
+
+.prompt-markdown pre code {
+    background: transparent;
+    padding: 0;
+    color: var(--text-secondary);
+}
+
+.prompt-markdown table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1em;
+}
+
+.prompt-markdown th,
+.prompt-markdown td {
+    border: 1px solid var(--border-subtle);
+    padding: 0.5em;
+    text-align: left;
+}
+
+.prompt-markdown th {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.prompt-markdown blockquote {
+    border-left: 4px solid var(--border-accent);
+    padding-left: 1em;
+    margin-left: 0;
+    margin-bottom: 1em;
+    color: var(--text-muted);
+}
+
+.output-actions {
+    display: flex;
+    gap: var(--space-sm);
+    margin-top: var(--space-md);
+    justify-content: flex-end;
+}
+
+.action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-input);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    outline: none;
+}
+
+.action-btn:hover {
+    border-color: var(--border-accent);
+    color: var(--text-primary);
+    background: var(--bg-card-hover);
+}
+
+.copy-btn:hover {
+    border-color: var(--success);
+    color: var(--success);
+}
+
+.export-btn:hover {
+    border-color: var(--info);
+    color: var(--info);
+}
+
+/* Explanation */
+.explanation-output {
+    padding: var(--space-md);
+    animation: fadeIn 0.3s ease;
+}
+
+.explain-heading {
+    font-size: 1.15rem;
+    font-weight: 700;
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+.explain-heading:first-child {
+    margin-top: 0;
+}
+
+.explain-bold {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: var(--space-sm) 0;
+}
+
+.explain-text {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: var(--space-xs) 0;
+}
+
+/* Suggestions */
+.suggestions-output {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+}
+
+.suggestion-card {
+    display: flex;
+    gap: var(--space-md);
+    padding: var(--space-md);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+    background: rgba(255, 255, 255, 0.02);
+    transition: all var(--transition-fast);
+    animation: fadeInUp 0.4s ease both;
+}
+
+.suggestion-card:hover {
+    border-color: var(--border-accent);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.suggestion-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.suggestion-content {
+    min-width: 0;
+}
+
+.suggestion-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.suggestion-text {
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Tab content area */
+.tab-content {
+    min-height: 200px;
+}
+
+@media (max-width: 640px) {
+    .tabs-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .tab-btn {
+        min-width: 0;
+        flex: 0 0 auto;
+        padding: var(--space-sm) 12px;
+    }
+
+    .tab-label {
+        display: none;
+    }
+
+    .tab-icon {
+        font-size: 1.2rem;
+    }
+}

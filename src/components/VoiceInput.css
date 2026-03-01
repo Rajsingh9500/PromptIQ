@@ -1,0 +1,113 @@
+/* ── Voice Input ────────────────────────────────────────────── */
+.voice-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-card);
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    z-index: 2;
+}
+
+.voice-btn:hover {
+    border-color: var(--accent-primary);
+    color: var(--text-accent);
+    background: rgba(124, 58, 237, 0.1);
+}
+
+.voice-listening {
+    /* Kept for backwards compatibility just in case */
+    border-color: var(--error) !important;
+    color: var(--error) !important;
+    background: rgba(239, 68, 68, 0.1) !important;
+    animation: pulse-glow-red 1.5s infinite;
+}
+
+.voice-listening-stop {
+    width: auto;
+    border-radius: 20px;
+    padding: 0 16px;
+    gap: 8px;
+    border-color: var(--error) !important;
+    color: #fff !important;
+    background: var(--error) !important;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    animation: pulse-glow-red-solid 2s infinite;
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+.voice-listening-stop:hover {
+    background: #dc2626 !important;
+    /* Slightly darker red on hover */
+    box-shadow: 0 4px 16px rgba(239, 68, 68, 0.5);
+    transform: translateY(-1px);
+}
+
+.voice-pulse-indicator {
+    width: 8px;
+    height: 8px;
+    background-color: #fff;
+    border-radius: 50%;
+    animation: pulse-dot 1s infinite alternate;
+}
+
+@keyframes pulse-dot {
+    0% {
+        opacity: 0.5;
+        transform: scale(0.8);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes pulse-glow-red-solid {
+
+    0%,
+    100% {
+        box-shadow: 0 0 5px rgba(239, 68, 68, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 15px rgba(239, 68, 68, 0.7);
+    }
+}
+
+.voice-pulse {
+    animation: voice-scale 1s ease infinite;
+}
+
+@keyframes pulse-glow-red {
+
+    0%,
+    100% {
+        box-shadow: 0 0 5px rgba(239, 68, 68, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+    }
+}
+
+@keyframes voice-scale {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
